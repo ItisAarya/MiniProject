@@ -1,0 +1,12 @@
+{
+  "name": "swasth-setu",
+  "version": "1.0.0",
+  "description": "Swasth-Setu App",
+  "scripts": {
+    "start": "concurrently \"npm run start --prefix server\" \"npm run dev --prefix client-react -- --host\"",
+    "install-all": "npm install --prefix server && npm install --prefix client-react"
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

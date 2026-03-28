@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import MainLayout from '../components/MainLayout'
 import { useApp } from '../context/AppContext'
-import { logoutUser, syncStravaActivities } from '../services/api'
+import { logoutUser, syncStravaActivities , syncGoogleFitActivities } from '../services/api'
 
 export default function SettingsPage() {
   const navigate = useNavigate()
@@ -11,6 +11,13 @@ export default function SettingsPage() {
     const result = await syncStravaActivities()
     if (result.success) alert('Synced successfully')
     else alert(result.message || 'Sync failed')
+  }
+
+
+  async function syncGoogleFit() {
+    const result = await syncGoogleFitActivities()
+    if (result.success) alert('Google Fit Synced successfully')
+    else alert(result.message || 'Google Fit Sync failed')
   }
 
   async function doLogout() {
@@ -73,6 +80,30 @@ export default function SettingsPage() {
             </button>
           }
         />
+
+        <div className="mt-4 border-t border-slate-100 pt-4 dark:border-slate-700">
+          <Row
+            icon="📱"
+            title="Google Fit Sync"
+            subtitle="Sync steps, sleep, and heart rate"
+            right={
+              <div className="flex gap-2">
+                <a 
+                  href="/api/googlefit/connect" 
+                  className="rounded-lg bg-green-100 px-3 py-1 text-xs font-bold text-green-600 hover:bg-green-200"
+                >
+                  Connect
+                </a>
+                <button 
+                  className="rounded-lg bg-blue-100 px-3 py-1 text-xs font-bold text-blue-600 hover:bg-blue-200" 
+                  onClick={syncGoogleFit}
+                >
+                  Sync Now
+                </button>
+              </div>
+            }
+          />
+        </div>
       </section>
 
       <section className="card mt-5 p-4">

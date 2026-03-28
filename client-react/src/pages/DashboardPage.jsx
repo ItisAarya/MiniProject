@@ -617,12 +617,17 @@ export default function DashboardPage() {
   const [tipIndex, setTipIndex] = useState(0)
 
   const healthScore = useMemo(() => {
-    const score =
-      (steps / stepsGoal) * 40 +
-      (sleepDuration / sleepGoal) * 30 +
-      (distance / distanceGoal) * 30
-    return Math.max(0, Math.min(100, Math.round(score)))
-  }, [steps, sleepDuration, distance, stepsGoal, sleepGoal, distanceGoal])
+    let s = steps || 0;
+    let sl = sleepHours || 0;
+    let d = distance || 0;
+    let sg = stepsGoal || 1;
+    let slg = sleepGoal || 1;
+    let dg = distanceGoal || 1;
+    
+    let score = (s / sg) * 40 + (sl / slg) * 30 + (d / dg) * 30;
+    if (isNaN(score)) score = 0;
+    return Math.min(100, Math.round(score));
+  }, [steps, sleepHours, distance, stepsGoal, sleepGoal, distanceGoal])
 
   const healthRemark = useMemo(() => {
     if (healthScore >= 90) return { label: copy.excellent, color: 'text-emerald-600', chip: 'bg-emerald-100' }
@@ -632,12 +637,18 @@ export default function DashboardPage() {
   }, [healthScore, copy])
 
   const weeklyDays = useMemo(() => {
-    const first = startOfWeek(new Date())
+    const today = new Date();
+    const dayIndex = today.getDay(); // 0 is Sunday, 1 is Monday
+    
+    // We want the start of the week (Sunday or Monday, depending on locale, let's say Sunday)
+    const first = new Date(today);
+    first.setDate(today.getDate() - dayIndex);
+    
     return Array.from({ length: 7 }).map((_, index) => {
-      const day = new Date(first)
-      day.setDate(first.getDate() + index)
-      return day
-    })
+      const day = new Date(first);
+      day.setDate(first.getDate() + index);
+      return day;
+    });
   }, [])
 
   useEffect(() => {

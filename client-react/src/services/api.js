@@ -164,3 +164,12 @@ export async function analyzeFoodImage(imageBase64) {
     return { success: false, message: getErrorMessage(error, 'Food analysis failed') }
   }
 }
+
+export async function syncGoogleFitActivities() {
+  try {
+    const response = await api.get('/googlefit/sync')
+    return { success: true, data: response.data }
+  } catch (error) {
+    return { success: false, message: getErrorMessage(error, 'Google Fit sync failed') }
+  }
+}

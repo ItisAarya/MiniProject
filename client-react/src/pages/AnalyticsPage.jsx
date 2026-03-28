@@ -203,7 +203,8 @@ export default function AnalyticsPage() {
     await syncStravaActivities()
 
     if (selectedTimeframe === 'Today') {
-      const result = await getHealthData(dateKey(new Date()))
+      const todayString = new Date().toISOString().split('T')[0];
+      const result = await getHealthData(todayString);
       if (result.success && result.data) {
         const data = result.data
         const nextSteps = parseNumber(data.steps, 0)

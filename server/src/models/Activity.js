@@ -10,7 +10,7 @@ const activitySchema = new mongoose.Schema(
 
     source: {
       type: String,
-      enum: ["strava", "manual"],
+      enum: ["strava", "google_fit", "manual"],
       required: true
     },
 

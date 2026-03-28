@@ -15,6 +15,7 @@ import notificationRoutes from "./routes/notificationRoutes.js";
 import medicalRoutes from "./routes/medicalRoutes.js";
 import analyticsRoutes from "./routes/analyticsRoutes.js";
 import gamificationRoutes from "./routes/gamificationRoutes.js";
+import googleFitRoutes from "./routes/googleFitRoutes.js";
 import stravaRoutes from "./routes/stravaRoutes.js";
 import aiRoutes from "./routes/aiRoutes.js";
 import historyRoutes from "./routes/historyRoutes.js";
@@ -49,6 +50,7 @@ app.use("/api/analytics", analyticsRoutes);
 
 app.use("/api/gamification", gamificationRoutes);
 
+app.use("/api/googlefit", googleFitRoutes);
 app.use("/api/strava", stravaRoutes);
 
 app.use("/api/ai", aiRoutes);
