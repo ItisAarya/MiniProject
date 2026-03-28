@@ -668,6 +668,7 @@ function InsightChip({ insight }) {
 }
 
 function RecommendationCard({ item, index }) {
+  // eslint-disable-next-line react-hooks/rules-of-hooks, react/display-name
   const Icon = getRecommendationIcon(item.title)
 
   return (

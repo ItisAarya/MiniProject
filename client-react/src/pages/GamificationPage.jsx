@@ -33,10 +33,6 @@ export default function GamificationPage() {
   const earnedBadgeIds = useMemo(() => new Set(badges.map((badge) => badge.id)), [badges])
   const levelProgress = (points % 100) / 100
 
-  useEffect(() => {
-    loadData()
-  }, [])
-
   async function loadData() {
     setLoading(true)
 
@@ -59,6 +55,10 @@ export default function GamificationPage() {
 
     setLoading(false)
   }
+
+  useEffect(() => {
+    loadData()
+  }, [])
 
   async function shareProgress() {
     const text =

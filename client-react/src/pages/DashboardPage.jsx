@@ -618,7 +618,7 @@ export default function DashboardPage() {
 
   const healthScore = useMemo(() => {
     let s = steps || 0;
-    let sl = sleepHours || 0;
+    let sl = sleepDuration || 0;
     let d = distance || 0;
     let sg = stepsGoal || 1;
     let slg = sleepGoal || 1;
@@ -627,7 +627,7 @@ export default function DashboardPage() {
     let score = (s / sg) * 40 + (sl / slg) * 30 + (d / dg) * 30;
     if (isNaN(score)) score = 0;
     return Math.min(100, Math.round(score));
-  }, [steps, sleepHours, distance, stepsGoal, sleepGoal, distanceGoal])
+  }, [steps, sleepDuration, distance, stepsGoal, sleepGoal, distanceGoal])
 
   const healthRemark = useMemo(() => {
     if (healthScore >= 90) return { label: copy.excellent, color: 'text-emerald-600', chip: 'bg-emerald-100' }

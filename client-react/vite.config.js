@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   server: {
-    allowedHosts: ["147.93.97.78.nip.io"],
+    allowedHosts: true,
     proxy: {
       '/api': {
         target: process.env.VITE_API_TARGET || 'http://localhost:4000',

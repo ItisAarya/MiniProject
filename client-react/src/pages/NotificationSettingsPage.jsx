@@ -13,10 +13,6 @@ export default function NotificationSettingsPage() {
   const [highHeartRate, setHighHeartRate] = useState(true)
   const [abnormalSleep, setAbnormalSleep] = useState(true)
 
-  useEffect(() => {
-    loadSettings()
-  }, [])
-
   async function loadSettings() {
     await initializeNotifications()
     setLowActivity((localStorage.getItem('notify_low_activity') ?? 'true') === 'true')
@@ -24,6 +20,10 @@ export default function NotificationSettingsPage() {
     setAbnormalSleep((localStorage.getItem('notify_abnormal_sleep') ?? 'true') === 'true')
     setLoading(false)
   }
+
+  useEffect(() => {
+    loadSettings()
+  }, [])
 
   async function toggle(key, value, setter) {
     setter(value)
